@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3HYF338686.com.katmitra"],
+        "components": [{ "/": "/invite/*" }]
+      }
+    ]
+  }
+}

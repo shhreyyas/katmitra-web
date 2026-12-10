@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.katmitra",
+      "sha256_cert_fingerprints": [
+        "B0:94:9D:E8:09:5A:8F:F2:B8:04:D6:F7:9E:67:19:09:AA:DC:D8:43:2E:95:A8:AC:70:AB:D1:7C:5B:A6:BF:5B",
+        "CD:B0:9C:85:E6:26:60:57:16:17:72:80:2A:5F:2D:8A:FD:A8:A2:99:CD:1A:19:F1:25:DF:0A:66:55:10:3A:83"
+      ]
+    }
+  }
+]
