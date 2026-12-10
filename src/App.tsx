@@ -15,6 +15,7 @@ import TermsAndConditions from "./pages/TermsAndConditions";
 import DataDeletion from "./pages/DataDeletion";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
+import Invite from "./pages/Invite";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
@@ -168,6 +169,7 @@ const AppRoutes = () => (
       <Route path="/clients" element={<Index />} />
       <Route path="/contact" element={<Index />} />
       <Route path="/download" element={<Download />} />
+      <Route path="/invite/:code" element={<Invite />} />
       <Route path="/faqs" element={<FAQs />} />
       <Route path="/support" element={<Support />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
