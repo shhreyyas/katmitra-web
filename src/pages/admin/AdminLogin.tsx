@@ -1,3 +1,4 @@
+import { useAdminTheme } from "@/components/admin/useAdminTheme";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
@@ -30,6 +31,7 @@ const readSessionNotice = () => {
 };
 
 const AdminLogin = () => {
+  useAdminTheme();
   const navigate = useNavigate();
   const session = useAdminSession();
   const [email, setEmail] = useState("");

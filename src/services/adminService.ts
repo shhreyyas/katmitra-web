@@ -9,6 +9,43 @@ export type DashboardStats = {
   total_bookings: number;
   total_quotations: number;
   open_support_messages: number;
+  /** Counts since midnight India time. Absent on an older API. */
+  today?: {
+    date: string;
+    orders: number;
+    draft_orders: number;
+    quotations: number;
+    new_users: number;
+    /** null until the API records daily activity. */
+    active_users: number | null;
+  };
+};
+
+export type DashboardRange = "7d" | "30d" | "3m" | "1y";
+
+export type DashboardCounts = { orders: number; quotations: number; new_users: number };
+
+export type SubscriberCounts = { paid: number; trial: number; ended: number };
+
+export type DashboardPoint = DashboardCounts & SubscriberCounts & {
+  /** First day of the bucket. */
+  date: string;
+  total_users: number;
+  /** Average users per day; null before tracking began. */
+  active_users: number | null;
+};
+
+export type DashboardSlice = { label: string; count: number };
+
+export type DashboardTrends = {
+  range: DashboardRange;
+  unit: "day" | "week" | "month";
+  series: DashboardPoint[];
+  totals: DashboardCounts;
+  previous: DashboardCounts;
+  booking_status: DashboardSlice[];
+  subscriptions: SubscriberCounts;
+  top_businesses: DashboardSlice[];
 };
 
 export type MenuCategoryRow = {
@@ -29,6 +66,9 @@ export type LocalizedNameInput = {
 
 export const fetchDashboardStats = () =>
   adminFetch<DashboardStats>("/admin/v1/dashboard");
+
+export const fetchDashboardTrends = (range: DashboardRange) =>
+  adminFetch<DashboardTrends>(`/admin/v1/dashboard/trends?range=${range}`);
 
 export type AdminUserRow = {
   id: string;

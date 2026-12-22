@@ -386,3 +386,31 @@
 .dark ::-webkit-scrollbar-thumb:hover {
   background: hsl(43, 96%, 56%);
 }
+
+/* Admin light mode: neutral surfaces and a dark amber accent that stays readable on white.
+   Scoped to the admin panel so the public site keeps its cream and yellow. */
+html:not(.dark) body.admin-theme {
+  --background: 220 23% 96%;
+  --foreground: 222 30% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 30% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 30% 13%;
+  --primary: 222 30% 15%;
+  --secondary: 220 20% 93%;
+  --secondary-foreground: 222 30% 13%;
+  --muted: 220 20% 93%;
+  --muted-foreground: 220 11% 38%;
+  --accent: 36 70% 93%;
+  --accent-foreground: 222 30% 13%;
+  --border: 220 16% 84%;
+  --input: 220 14% 80%;
+  --ring: 32 90% 32%;
+  --gold: 30 92% 30%;
+  --gradient-dark: linear-gradient(180deg, hsl(220, 23%, 97%) 0%, hsl(220, 20%, 94%) 100%);
+}
+
+html:not(.dark) body.admin-theme .text-gradient-gold {
+  background-image: none;
+  color: hsl(var(--foreground));
+}

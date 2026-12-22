@@ -28,6 +28,7 @@ import {
 import { endAdminSession, useAdminSession } from "@/lib/adminAuth";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { useAdminTheme } from "@/components/admin/useAdminTheme";
 import ThemeToggle from "@/components/ThemeToggle";
 import mainLogo from "@/assets/main-logo.jpg";
 import { cn } from "@/lib/utils";
@@ -147,6 +148,7 @@ const AdminLayout = () => {
   const { pathname } = useLocation();
   const user = useAdminSession()?.user;
   const [mobileOpen, setMobileOpen] = useState(false);
+  useAdminTheme();
 
   const current = allNavItems.find((item) => isActivePath(pathname, item.path));
 
@@ -161,7 +163,7 @@ const AdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border/60 bg-card/60 backdrop-blur-xl lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border/60 bg-card lg:block dark:bg-card/60 dark:backdrop-blur-xl">
         <SidebarContent />
       </aside>
 
